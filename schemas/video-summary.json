@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "required": ["video_id", "title", "category", "tldr", "key_insights", "watch_priority", "priority_reason", "upgrades_for"],
+  "additionalProperties": false,
+  "properties": {
+    "video_id": {"type": "string"},
+    "title": {"type": "string"},
+    "category": {
+      "type": "string",
+      "enum": [
+        "AI / Claude Code / Dev Tools",
+        "Business / Money / Income",
+        "NotebookLM / Gemini / Google AI",
+        "Productivity / Knowledge / Tools",
+        "Finance / Investing",
+        "Tech / AI General",
+        "Faith / Spirituality / Self-Improvement",
+        "DIY / Survival / Maker",
+        "Health",
+        "Politics / News",
+        "Misc"
+      ]
+    },
+    "tldr": {"type": "string", "maxLength": 400},
+    "key_insights": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {"type": "string"}
+    },
+    "watch_priority": {"type": "string", "enum": ["WATCH", "SKIM", "SKIP"]},
+    "priority_reason": {"type": "string"},
+    "upgrades_for": {
+      "type": "object",
+      "required": ["flowcapture_v2", "ars_contexta", "command_center", "tradesman_voice_ai"],
+      "additionalProperties": false,
+      "properties": {
+        "flowcapture_v2": {"$ref": "#/$defs/upgrade"},
+        "ars_contexta": {"$ref": "#/$defs/upgrade"},
+        "command_center": {"$ref": "#/$defs/upgrade"},
+        "tradesman_voice_ai": {"$ref": "#/$defs/upgrade"}
+      }
+    }
+  },
+  "$defs": {
+    "upgrade": {
+      "type": "object",
+      "required": ["relevance", "suggestion", "specific_change"],
+      "additionalProperties": false,
+      "properties": {
+        "relevance": {"type": "integer", "minimum": 0, "maximum": 5},
+        "suggestion": {"type": "string"},
+        "specific_change": {"type": "string"}
+      }
+    }
+  }
+}

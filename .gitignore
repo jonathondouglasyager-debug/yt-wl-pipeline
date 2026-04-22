@@ -1,0 +1,25 @@
+.env
+.env.local
+*.log
+logs/
+
+# Personal content — Watch Later data + analyses stay local
+urls.tsv
+urls.live.tsv
+transcripts/
+summaries/
+digests/
+manifest.json
+_categorize_raw.json
+
+# Generated from user's local MEMORY.md fragments — stays private
+context/project-briefs.md
+
+# Build + cache
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+graph-out/
+.ytwl-cache/
+.wiki-out/

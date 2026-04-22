@@ -1,0 +1,23 @@
+{
+  "name": "yt-wl-pipeline",
+  "version": "0.1.0",
+  "description": "Turn YouTube Watch Later into ranked upgrade reports for your projects",
+  "bin": {
+    "ytwl": "./bin/ytwl.js"
+  },
+  "scripts": {
+    "doctor": "bash scripts/doctor.sh",
+    "sync": "bash scripts/sync_watch_later.sh",
+    "all": "make all"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "module",
+  "license": "MIT",
+  "author": "Jonathon Yager <jonathondouglasyager@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jonathondouglasyager-debug/yt-wl-pipeline.git"
+  }
+}
